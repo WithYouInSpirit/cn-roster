@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Celestial Networks - Staff Roster</title>
+<meta name="color-scheme" content="dark">
+<style>:root { color-scheme: dark; } html, body { margin: 0; padding: 0; background: #0d0d12; }</style>
+</head>
+<body>
+<!-- Celestial Networks Staff Roster v3 - IPS v5 Pages -->
+<!-- v3: Developer Roster tab is now the Community Staff Roster (executives, community management, development and design). Executives no longer sit on the Clone Wars tab. -->
+<!-- Hosted on GitHub Pages (cn-roster/index.html) and shown on the IPS page in an iframe. -->
+<!-- Data is read live from the published Google Sheet. Settings are in CN_CONFIG near the top of the script. -->
+
+<style id="cnr-css">
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600&display=swap');
+
+.cnr, .cnr * { box-sizing: border-box; }
+.cnr :where(div, p, h1, h2, h3, ul, ol, li, section, aside, span, button, img, small, strong, em, b, i, input, a) { margin: 0; padding: 0; }
+
+.cnr {
+  --bg: #0f0f17; --surface: #15151f; --surface2: #1b1b28; --surface3: #222232;
+  --line: rgba(255,255,255,0.07); --line2: rgba(255,255,255,0.12);
+  --text: #e8e4f0; --muted: #8a85a0; --dim: #5f5a75;
+  --violet: #b06aff; --cw: #60b4f0; --dev: #e06030; --gold: #c9a84c; --live: #2ecc71;
+  --ease: cubic-bezier(.2,.8,.2,1);
+  color: var(--text); font-family: 'Inter', 'Segoe UI', system-ui, sans-serif; font-size: 14px; line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.cnr .t-exec  { --c: #b06aff; } .cnr .t-dir { --c: #f0821e; } .cnr .t-smgmt { --c: #d0505f; }
+.cnr .t-head  { --c: #e06030; } .cnr .t-senior { --c: #d4b800; } .cnr .t-staff { --c: #5b8fd9; }
+.cnr .t-light { --c: #7eb8f7; } .cnr .t-tan { --c: #c8a870; } .cnr .t-other { --c: #8a85a0; }
+
+.cnr-wrap { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+.cnr-shell {
+  position: relative; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; padding: 2.75rem 2rem 2.25rem;
+  background: radial-gradient(900px 340px at 50% -120px, rgba(124,92,191,0.22), transparent 70%), var(--bg);
+}
+
+/* Header */
+.cnr-head { text-align: center; margin-bottom: 1.75rem; }
+.cnr-logo { width: 68px; height: 68px; margin: 0 auto 1rem; display: block; filter: drop-shadow(0 6px 24px rgba(176,106,255,0.35)); }
+.cnr-head h1 { font: 700 2.1rem/1.05 'Rajdhani', 'Trebuchet MS', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; }
+.cnr-head h1 span { color: var(--violet); }
+.cnr-sub { margin-top: .6rem !important; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cnr-live { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px !important; padding: 5px 12px; border-radius: 20px; font-size: 11.5px; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--line); }
+.cnr-live i { width: 7px; height: 7px; border-radius: 50%; background: var(--dim); display: block; }
+.cnr-live.on i { background: var(--live); box-shadow: 0 0 0 0 rgba(46,204,113,.6); animation: cnrPulse 2.2s infinite; }
+.cnr-live.err i { background: #ef4444; }
+@keyframes cnrPulse { 0% { box-shadow: 0 0 0 0 rgba(46,204,113,.55); } 70% { box-shadow: 0 0 0 7px rgba(46,204,113,0); } 100% { box-shadow: 0 0 0 0 rgba(46,204,113,0); } }
+.cnr-live button { background: none; border: 0; color: var(--muted); cursor: pointer; display: inline-flex; padding: 2px !important; border-radius: 4px; }
+.cnr-live button:hover { color: #fff; }
+.cnr-live button svg { width: 13px; height: 13px; }
+.cnr-live button.spin svg { animation: cnrSpin .8s linear infinite; }
+@keyframes cnrSpin { to { transform: rotate(360deg); } }
+
+/* Toolbar */
+.cnr-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 1.5rem !important; }
+.cnr-tabs { display: flex; gap: 4px; padding: 4px; background: rgba(255,255,255,0.025); border: 1px solid var(--line); border-radius: 11px; }
+.cnr-tab {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px !important; border-radius: 8px; border: 1px solid transparent;
+  background: none; color: var(--muted); cursor: pointer; font: 700 13px/1 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  transition: color .2s, background .2s, border-color .2s;
+}
+.cnr-tab:hover { color: #fff; }
+.cnr-tab b { font: 600 11px/1 'Inter', sans-serif; letter-spacing: 0; padding: 3px 6px !important; border-radius: 5px; background: rgba(255,255,255,0.06); color: var(--muted); }
+.cnr-tab.on { background: var(--surface2); border-color: var(--line2); color: #fff; }
+.cnr-tab.on[data-tab="cw"] { color: var(--cw); border-color: rgba(96,180,240,0.35); }
+.cnr-tab.on[data-tab="com"] { color: var(--violet); border-color: rgba(176,106,255,0.4); }
+.cnr-stats { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-left: 6px !important; }
+.cnr-stats b { font: 700 16px/1 'Rajdhani', sans-serif; color: #fff; margin-right: 4px !important; }
+.cnr-search { margin-left: auto !important; position: relative; }
+.cnr-search svg { position: absolute; left: 11px; top: 50%; width: 14px; height: 14px; margin-top: -7px; color: var(--dim); pointer-events: none; }
+.cnr-search input {
+  width: 230px; padding: 10px 12px 10px 32px !important; border-radius: 9px; border: 1px solid var(--line); background: rgba(255,255,255,0.03);
+  color: #fff; font: 13px 'Inter', sans-serif; outline: none; transition: border-color .2s, background .2s;
+}
+.cnr-search input:focus { border-color: rgba(176,106,255,0.5); background: rgba(255,255,255,0.05); }
+.cnr-search input::placeholder { color: var(--dim); }
+
+/* Tiers */
+.cnr-tier { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px 16px; }
+.cnr-tier + .cnr-tier { margin-top: 26px !important; }
+.cnr-tier + .cnr-tier::before { content: ''; position: absolute; left: 50%; top: -27px; width: 1px; height: 26px; background: var(--line2); }
+.cnr-tier::after { content: ''; position: absolute; left: 16px; right: 16px; top: -1px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--c), transparent); opacity: .8; }
+.cnr-thead { display: flex; align-items: center; gap: 10px; margin-bottom: 12px !important; }
+.cnr-thead h2 { font: 700 15px/1 'Rajdhani', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.cnr-thead span { font-size: 11px; color: var(--dim); }
+.cnr-cols { display: grid; gap: 16px; }
+.cnr-cols.two { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+.cnr-cols.three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+.cnr-col { min-width: 0; }
+.cnr-track { display: inline-block; margin-bottom: 10px !important; padding: 4px 9px !important; border-radius: 20px; border: 1px solid var(--line); font: 700 10px/1 'Rajdhani', sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cnr-group + .cnr-group { margin-top: 14px !important; }
+.cnr-glabel { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; margin-bottom: 8px !important; }
+.cnr-glabel em { font-style: normal; color: var(--muted); }
+.cnr-open { padding: 2px 7px !important; border-radius: 20px; font-size: 10px; letter-spacing: .06em; color: #2ecc71; background: rgba(46,204,113,0.08); border: 1px solid rgba(46,204,113,0.3); }
+.cnr-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 8px; }
+.cnr-cards.wide { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+
+/* Member card */
+.cnr-card {
+  position: relative; display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 10px !important; text-align: left;
+  background: var(--surface2); border: 1px solid var(--line); border-radius: 10px; color: inherit; font: inherit; cursor: pointer;
+  transition: transform .18s var(--ease), border-color .18s, background .18s, box-shadow .18s, opacity .2s;
+}
+.cnr-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 6%, var(--surface2)); }
+.cnr-card:focus-visible { outline: 2px solid var(--c); outline-offset: 2px; }
+.cnr-card.on { border-color: color-mix(in srgb, var(--c) 70%, transparent); background: color-mix(in srgb, var(--c) 10%, var(--surface2)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 16%, transparent); }
+.cnr-card.hide { display: none; }
+.cnr-av {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center;
+  font: 700 16px/1 'Rajdhani', sans-serif; color: color-mix(in srgb, var(--c) 35%, #fff);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--c) 45%, #000), color-mix(in srgb, var(--c) 15%, #000));
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+.cnr-ct { flex: 1; min-width: 0; }
+.cnr-nm { display: block; font: 700 14.5px/1.15 'Rajdhani', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnr-sb { display: block; font-size: 11px; color: var(--muted); margin-top: 2px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cnr-dots { display: flex; flex-direction: column; gap: 4px; flex-shrink: 0; }
+.cnr-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; }
+.cnr-vac {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px !important; border-radius: 10px; border: 1px dashed var(--line2);
+  color: var(--dim); font: 700 13px/1.1 'Rajdhani', sans-serif; letter-spacing: .08em; text-transform: uppercase;
+}
+.cnr-vac .cnr-av { background: none; border: 1px dashed var(--line2); color: var(--dim); }
+.cnr-empty { font-size: 12px; color: var(--dim); font-style: italic; }
+.cnr-nomatch { display: none; text-align: center; padding: 2.5rem 1rem !important; color: var(--muted); font-size: 13px; }
+
+/* Ratings */
+.r-vg { --r: #2ecc71; } .r-good { --r: #5b9df0; } .r-above { --r: #1abc9c; } .r-avg { --r: #d4b800; } .r-below { --r: #ef4444; }
+.cnr-dots i { background: var(--r); }
+
+/* Loading */
+.cnr-loading { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 4rem 1rem !important; color: var(--muted); font-size: 13px; }
+.cnr-spinner { width: 28px; height: 28px; border: 2px solid var(--line2); border-top-color: var(--violet); border-radius: 50%; animation: cnrSpin .8s linear infinite; }
+.cnr-skel { height: 120px; border-radius: 14px; background: linear-gradient(90deg, var(--surface) 0%, var(--surface2) 50%, var(--surface) 100%); background-size: 200% 100%; animation: cnrShim 1.4s infinite; }
+.cnr-skel + .cnr-skel { margin-top: 20px !important; }
+@keyframes cnrShim { to { background-position: -200% 0; } }
+.cnr-foot { text-align: center; margin-top: 1.75rem !important; font-size: 11.5px; color: var(--dim); }
+
+/* ===== Drawer ===== */
+.cnr-drawer { position: fixed; inset: 0; z-index: 100000; visibility: hidden; pointer-events: none; transition: visibility 0s linear .4s; }
+.cnr-drawer.open { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.cnr-scrim { position: absolute; inset: 0; background: rgba(6,6,12,0.6); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); opacity: 0; transition: opacity .35s var(--ease); }
+.cnr-drawer.open .cnr-scrim { opacity: 1; }
+.cnr-panel {
+  position: absolute; top: 0; right: 0; bottom: 0; width: min(460px, 100%); display: flex; flex-direction: column;
+  background: #12121b; border-left: 1px solid var(--line2); box-shadow: -30px 0 80px -20px rgba(0,0,0,0.7);
+  transform: translateX(104%); transition: transform .4s var(--ease);
+}
+.cnr-drawer.open .cnr-panel { transform: none; }
+.cnr-ptop { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px !important; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+.cnr-ptop > div { display: flex; gap: 6px; }
+.cnr-ib { width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--line); background: var(--surface2); color: var(--muted); cursor: pointer; transition: color .15s, background .15s, border-color .15s; }
+.cnr-ib:hover { color: #fff; border-color: var(--line2); background: var(--surface3); }
+.cnr-ib svg { width: 16px; height: 16px; }
+.cnr-pcount { font: 600 11px/1 'Rajdhani', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.cnr-pbody { flex: 1; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #2a2a3c transparent; }
+.cnr-pbody.swap { animation: cnrIn .35s var(--ease); }
+@keyframes cnrIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.cnr-hero { position: relative; overflow: hidden; padding: 24px 22px 20px !important; border-bottom: 1px solid var(--line); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 30%, transparent), transparent 75%); }
+.cnr-hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(-55deg, transparent 0 18px, rgba(255,255,255,0.025) 18px 19px); }
+.cnr-hrow { position: relative; z-index: 1; display: flex; align-items: center; gap: 16px; }
+.cnr-hero .cnr-av { width: 68px; height: 68px; border-radius: 16px; font-size: 30px; box-shadow: 0 8px 28px -6px rgba(0,0,0,.7); }
+.cnr-eyebrow { font: 700 11px/1 'Rajdhani', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--c); }
+.cnr-hero h3 { font: 700 28px/1.05 'Rajdhani', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; margin-top: 6px !important; overflow-wrap: anywhere; }
+.cnr-tags { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px !important; }
+.cnr-tag { padding: 4px 9px !important; border-radius: 6px; font-size: 11.5px; color: #d4d0e0; background: rgba(255,255,255,0.05); border: 1px solid var(--line2); }
+.cnr-tag.rank { color: var(--c); border-color: color-mix(in srgb, var(--c) 45%, transparent); background: color-mix(in srgb, var(--c) 12%, transparent); font: 700 11.5px/1.3 'Rajdhani', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+
+.cnr-facts { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; padding: 16px 22px 0 !important; }
+.cnr-fact { background: var(--surface2); border: 1px solid var(--line); border-radius: 9px; padding: 10px 11px !important; min-width: 0; }
+.cnr-fact small { display: block; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.cnr-fact strong { display: block; font: 700 13.5px/1.2 'Rajdhani', sans-serif; letter-spacing: .03em; color: #fff; margin-top: 5px !important; overflow-wrap: anywhere; }
+
+.cnr-sec { padding: 20px 22px 0 !important; }
+.cnr-sec:last-child { padding-bottom: 26px !important; }
+.cnr-h { display: flex; align-items: center; gap: 10px; font: 700 11px/1 'Rajdhani', sans-serif; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px !important; }
+.cnr-h::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+
+.cnr-perf { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cnr-pbox { padding: 11px 12px !important; border-radius: 9px; border: 1px solid var(--line); background: var(--surface2); }
+.cnr-pbox small { display: block; font-size: 9.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; margin-bottom: 7px !important; }
+.cnr-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px !important; border-radius: 20px; font: 700 12px/1 'Rajdhani', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--r); background: color-mix(in srgb, var(--r) 12%, transparent); border: 1px solid color-mix(in srgb, var(--r) 40%, transparent); }
+.cnr-pill::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--r); }
+.cnr-na { font-size: 12px; color: var(--dim); font-style: italic; }
+
+.cnr-discord { display: flex; align-items: center; gap: 10px; padding: 10px 12px !important; border-radius: 10px; background: rgba(88,101,242,0.08); border: 1px solid rgba(88,101,242,0.25); }
+.cnr-discord svg { width: 18px; height: 18px; color: #8b9dff; flex-shrink: 0; }
+.cnr-discord span { flex: 1; min-width: 0; font: 600 14px/1.2 'Inter', sans-serif; color: #c8cffe; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cnr-copy { flex-shrink: 0; padding: 6px 10px !important; border-radius: 7px; border: 1px solid rgba(88,101,242,0.35); background: rgba(88,101,242,0.12); color: #b8c2ff; cursor: pointer; font: 700 11px/1 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase; transition: background .15s; }
+.cnr-copy:hover { background: rgba(88,101,242,0.25); }
+.cnr-copy.done { color: #2ecc71; border-color: rgba(46,204,113,0.4); background: rgba(46,204,113,0.1); }
+
+/* Chain */
+.cnr-chain { list-style: none; }
+.cnr-chain li { position: relative; padding: 4px 0 4px 22px !important; }
+.cnr-chain li::before { content: ''; position: absolute; left: 6px; top: 0; bottom: 0; width: 1px; background: var(--line2); }
+.cnr-chain li:first-child::before { top: 18px; }
+.cnr-chain li:last-child::before { bottom: calc(100% - 18px); }
+.cnr-chain li::after { content: ''; position: absolute; left: 3px; top: 15px; width: 7px; height: 7px; border-radius: 50%; background: #2c2c40; border: 1px solid var(--line2); }
+.cnr-chain li.here::after { background: var(--c); border-color: var(--c); box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 22%, transparent); }
+.cnr-crank { display: flex; align-items: center; gap: 8px; font: 700 12.5px/1.2 'Rajdhani', sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--c); padding-top: 5px !important; }
+.cnr-chain li.here .cnr-crank::after { content: 'This member'; font: 600 9.5px/1 'Inter', sans-serif; letter-spacing: .1em; padding: 3px 6px; border-radius: 4px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
+.cnr-people { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px !important; }
+.cnr-person { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px 3px 3px !important; border-radius: 7px; background: var(--surface2); border: 1px solid var(--line); color: #ddd8ea; cursor: pointer; font: 600 12px/1 'Inter', sans-serif; transition: border-color .15s, background .15s; }
+.cnr-person:hover { border-color: color-mix(in srgb, var(--c) 50%, transparent); background: color-mix(in srgb, var(--c) 8%, var(--surface2)); }
+.cnr-person.me { border-color: color-mix(in srgb, var(--c) 60%, transparent); color: #fff; cursor: default; }
+.cnr-person .cnr-av { width: 20px; height: 20px; border-radius: 5px; font-size: 10px; }
+.cnr-more { font-size: 11.5px; color: var(--dim); align-self: center; }
+
+.cnr-pnav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 14px !important; border-top: 1px solid var(--line); flex-shrink: 0; }
+.cnr-pnav button { display: flex; flex-direction: column; gap: 3px; padding: 9px 12px !important; border-radius: 9px; cursor: pointer; text-align: left; background: var(--surface2); border: 1px solid var(--line); color: inherit; font: inherit; transition: border-color .15s, background .15s; }
+.cnr-pnav button:last-child { text-align: right; }
+.cnr-pnav button:hover { border-color: var(--line2); background: var(--surface3); }
+.cnr-pnav small { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+.cnr-pnav span { font: 700 13px/1.1 'Rajdhani', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #fff; }
+.cnr-link { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px !important; padding: 10px !important; border-radius: 9px; border: 1px solid var(--line2); color: var(--muted) !important; text-decoration: none !important; font: 700 12px/1 'Rajdhani', sans-serif; letter-spacing: .1em; text-transform: uppercase; transition: color .15s, background .15s; }
+.cnr-link:hover { color: #fff !important; background: var(--surface2); }
+.cnr-link svg { width: 12px; height: 12px; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .cnr-search { margin-left: 0 !important; width: 100%; }
+  .cnr-search input { width: 100%; }
+  .cnr-stats { margin-left: auto !important; }
+  .cnr-cols.three { grid-template-columns: minmax(0,1fr); gap: 18px; }
+}
+@media (max-width: 640px) {
+  .cnr-wrap { padding: .5rem; }
+  .cnr-shell { padding: 1.75rem .85rem 1.5rem; border-radius: 12px; }
+  .cnr-head h1 { font-size: 1.5rem; letter-spacing: .1em; }
+  .cnr-tabs { width: 100%; }
+  .cnr-tab { flex: 1; justify-content: center; padding: 9px 8px !important; }
+  .cnr-stats { margin: 0 !important; width: 100%; justify-content: center; }
+  .cnr-tier { padding: 12px 10px 12px; }
+  .cnr-cols.two { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .cnr-cards { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+  .cnr-card { padding: 8px !important; gap: 8px; }
+  .cnr-av { width: 30px; height: 30px; font-size: 14px; border-radius: 8px; }
+  .cnr-nm { font-size: 13px; }
+  .cnr-panel { top: auto; left: 0; width: 100%; height: 90%; border-left: 0; border-top: 1px solid var(--line2); border-radius: 18px 18px 0 0; transform: translateY(104%); }
+  .cnr-facts { grid-template-columns: 1fr 1fr; }
+  .cnr-facts .cnr-fact:first-child { grid-column: 1 / -1; }
+  .cnr-hero h3 { font-size: 23px; }
+  .cnr-hero, .cnr-facts, .cnr-sec { padding-left: 18px !important; padding-right: 18px !important; }
+}
+.cnr-framed .cnr-drawer { position: absolute; inset: auto; left: 0; right: 0; top: 0; height: 100vh; }
+.cnrm { background: #12121b; text-align: left; }
+.cnrm .cnr-ptop { position: sticky; top: 0; z-index: 2; background: #12121b; }
+.cnrm .cnr-pnav { position: sticky; bottom: 0; z-index: 2; background: #12121b; }
+@media (prefers-reduced-motion: reduce) { .cnr *, .cnr-panel, .cnr-scrim { transition: none !important; animation: none !important; } }
+</style>
+
+<div class="cnr">
+  <div class="cnr-wrap">
+    <div class="cnr-shell">
+      <div class="cnr-head">
+        <img class="cnr-logo" src="https://media.invisioncic.com/a334757/set_resources_3/6d538d11ecfced46f459ee300b5e80ec_logo_white_main.png?_cb=1783762919" alt="Celestial Networks" />
+        <h1>Celestial <span>Networks</span></h1>
+        <p class="cnr-sub">Staff Roster</p>
+        <div class="cnr-live" id="cnr-live"><i></i><span id="cnr-live-txt">Connecting to roster</span><button type="button" id="cnr-refresh" aria-label="Refresh now" title="Refresh now"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M13.5 8a5.5 5.5 0 11-1.6-3.9M13.5 2.5v3h-3"/></svg></button></div>
+      </div>
+
+      <div class="cnr-bar">
+        <div class="cnr-tabs" id="cnr-tabs"></div>
+        <div class="cnr-stats" id="cnr-stats"></div>
+        <label class="cnr-search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input type="search" id="cnr-q" placeholder="Search staff" autocomplete="off" /></label>
+      </div>
+
+      <div id="cnr-board"><div class="cnr-skel"></div><div class="cnr-skel"></div><div class="cnr-skel"></div></div>
+      <div class="cnr-nomatch" id="cnr-nomatch">No staff match that search.</div>
+
+      <p class="cnr-foot">Updates automatically from the staff tracker. Select any member to view their profile.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cnr cnr-drawer" id="cnr-drawer" aria-hidden="true">
+  <div class="cnr-scrim" data-close></div>
+  <aside class="cnr-panel" role="dialog" aria-modal="true" aria-labelledby="cnr-ptitle">
+    <div class="cnr-ptop">
+      <div>
+        <button type="button" class="cnr-ib" id="cnr-prev" aria-label="Previous member"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>
+        <button type="button" class="cnr-ib" id="cnr-next" aria-label="Next member"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button>
+      </div>
+      <span class="cnr-pcount" id="cnr-pcount"></span>
+      <button type="button" class="cnr-ib" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+    </div>
+    <div class="cnr-pbody" id="cnr-pbody"></div>
+    <div class="cnr-pnav" id="cnr-pnav"></div>
+  </aside>
+</div>
+
+<script>
+(function () {
+  /* ================= SETTINGS ================= */
+  var CN_CONFIG = {
+    base: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRwxbNHj9OXK2eSxwXLeFgdMvZo-kQIptcJfd9u2gJR2OowOnGAoKEOZKr9ChPK8ruscfVUv03E5ED1/pub?single=true&output=csv&gid=',
+    gids: { cw: '1184250700', com: '1982304147' },   /* com = Community Staff Roster tab (was the Developer Roster) */
+    trialGid: '',            /* gid of the "Clone Wars Trial Staff" tab. Leave blank to hide Trial Staff. */
+    structureUrl: '',        /* URL of the Staff Structure page, e.g. https://celestialnetworks.au/staff-structure/ (adds a "View role" link) */
+    refreshSeconds: 120      /* how often to re-check the sheet while the page is open */
+  };
+
+  /* ================= ROLES ================= */
+  var ROLES = {
+    'own':     { n: 'Network Executive', p: 'Network Executives', a: 'OWN', t: 'exec', parent: null, sid: 'own-ops' },
+    'dir-com': { n: 'Community Director', p: 'Community Director', a: 'DIR', t: 'dir', parent: 'own', sid: 'dir-com' },
+    'dir-dev': { n: 'Development Director', p: 'Development Director', a: 'DIR', t: 'dir', parent: 'own', sid: 'dir-dev' },
+    'sm':  { n: 'Server Manager', p: 'Server Manager', a: 'SM', t: 'smgmt', parent: 'dir-com' },
+    'ha':  { n: 'Head Administrator', p: 'Head Administrator', a: 'HA', t: 'head', parent: 'sm' },
+    'hem': { n: 'Head Event Master', p: 'Head Event Master', a: 'HEM', t: 'head', parent: 'sm' },
+    'sa':  { n: 'Senior Administrator', p: 'Senior Administrators', a: 'SA', t: 'senior', parent: 'ha' },
+    'sem': { n: 'Senior Event Master', p: 'Senior Event Masters', a: 'SEM', t: 'senior', parent: 'hem' },
+    'adm': { n: 'Administrator', p: 'Administrators', a: 'ADM', t: 'staff', parent: 'sa' },
+    'em':  { n: 'Event Master', p: 'Event Masters', a: 'EM', t: 'staff', parent: 'sem' },
+    'mod': { n: 'Moderator', p: 'Moderators', a: 'MOD', t: 'light', parent: 'adm' },
+    'jem': { n: 'Junior Event Master', p: 'Junior Event Masters', a: 'JEM', t: 'light', parent: 'em' },
+    'tm':  { n: 'Trial Moderator', p: 'Trial Moderators', a: 'TM', t: 'tan', parent: 'mod' },
+    'tem': { n: 'Trial Event Master', p: 'Trial Event Masters', a: 'TEM', t: 'tan', parent: 'jem' },
+    'dm':  { n: 'Development Manager', p: 'Development Manager', a: 'DM', t: 'smgmt', parent: 'dir-dev' },
+    'dmm': { n: 'Design & Marketing Manager', p: 'Design & Marketing Manager', a: 'DMM', t: 'smgmt', parent: 'dir-dev' },
+    'ds':  { n: 'Development Supervisor', p: 'Development Supervisor', a: 'DS', t: 'senior', parent: 'dm' },
+    'dms': { n: 'Design & Marketing Supervisor', p: 'Design & Marketing Supervisor', a: 'DMS', t: 'senior', parent: 'dmm' },
+    'dev': { n: 'Developer', p: 'Developers', a: 'DEV', t: 'staff', parent: 'ds' },
+    'gfx': { n: 'Designer', p: 'Designers', a: 'GFX', t: 'staff', parent: 'dms' },
+    'other': { n: 'Other', p: 'Other Staff', a: '?', t: 'other', parent: null }
+  };
+  var RANK_MAP = {
+    'network executive': 'own', 'owner': 'own',
+    'community director': 'dir-com', 'development director': 'dir-dev',
+    'server manager': 'sm', 'head administrator': 'ha', 'head admin': 'ha', 'head event master': 'hem',
+    'senior administrator': 'sa', 'senior admin': 'sa', 'senior event master': 'sem',
+    'administrator': 'adm', 'admin': 'adm', 'event master': 'em',
+    'moderator': 'mod', 'junior event master': 'jem', 'trial moderator': 'tm', 'trial event master': 'tem',
+    'development manager': 'dm', 'development lead': 'dm',
+    'design & marketing manager': 'dmm', 'design & marketing lead': 'dmm', 'design lead': 'dmm',
+    'development supervisor': 'ds', 'senior developer': 'ds',
+    'design & marketing supervisor': 'dms', 'senior designer': 'dms',
+    'developer': 'dev', 'junior developer': 'dev', 'designer': 'gfx', 'junior designer': 'gfx'
+  };
+  var TABS = {
+    com: { label: 'Community', server: 'Network-wide', branch: 'Community Staff', tiers: [
+      { name: 'Executive Staff', t: 'exec', cols: [{ g: ['own', 'dir-com', 'dir-dev'] }] },
+      { name: 'Community Staff Management', t: 'smgmt', cols: [{ l: 'Server Operations', g: ['sm'] }, { l: 'Development', g: ['dm', 'ds'] }, { l: 'Design & Marketing', g: ['dmm', 'dms'] }] },
+      { name: 'Community Staff', t: 'staff', cols: [{ l: 'Development Team', g: ['dev'] }, { l: 'Design & Marketing Team', g: ['gfx'] }] }
+    ]},
+    cw: { label: 'Clone Wars RP', server: 'Clone Wars RP', branch: 'Server Operations', tiers: [
+      { name: 'Senior Management', t: 'smgmt', cols: [{ g: ['sm'] }] },
+      { name: 'Server Management', t: 'head', cols: [{ l: 'Moderation', g: ['ha'] }, { l: 'Events', g: ['hem'] }] },
+      { name: 'Senior Staff', t: 'senior', cols: [{ l: 'Moderation', g: ['sa'] }, { l: 'Events', g: ['sem'] }] },
+      { name: 'Staff', t: 'staff', cols: [{ l: 'Moderation', g: ['adm', 'mod'] }, { l: 'Events', g: ['em', 'jem'] }] },
+      { name: 'Trial Staff', t: 'tan', optional: true, cols: [{ l: 'Moderation', g: ['tm'] }, { l: 'Events', g: ['tem'] }] }
+    ]}
+  };
+  var RATINGS = { 'very good': ['Very Good', 'r-vg'], 'good': ['Good', 'r-good'], 'above average': ['Above Average', 'r-above'], 'average': ['Average', 'r-avg'], 'below average': ['Below Average', 'r-below'], 'needs improvement': ['Needs Improvement', 'r-below'] };
+
+  /* ================= DATA ================= */
+  var DATA = { com: null, cw: null };
+  var trials = [];
+  var active = 'com', currentKey = null, lastSync = 0, loading = false;
+
+  var AMP = String.fromCharCode(38);
+  var ENT = { 38: 'amp;', 60: 'lt;', 62: 'gt;', 34: 'quot;', 39: '#39;' };
+  function esc(s) { return String(s == null ? '' : s).replace(/[\u0026\u003c\u003e\u0022\u0027]/g, function (c) { return AMP + ENT[c.charCodeAt(0)]; }); }
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function blank(s) { s = clean(s).toLowerCase(); return !s || s === 'n/a' || s === 'n / a' || s === 'n/ a' || s === '---' || s === '-' || s === 'vacant' || s === 'false'; }
+  function rating(s) { return RATINGS[clean(s).toLowerCase()] || null; }
+
+  function parseCSV(t) {
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (q) { if (c === '"') { if (t[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
+      else if (c === '"') q = true;
+      else if (c === ',') { row.push(cur); cur = ''; }
+      else if (c === '\n' || c === '\r') { if (c === '\r' && t[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+      else cur += c;
+    }
+    if (cur || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function rankId(rank, role) {
+    var k = clean(rank).toLowerCase();
+    if (k === 'network director') return /develop/i.test(role) ? 'dir-dev' : 'dir-com';
+    return RANK_MAP[k] || null;
+  }
+
+  function parseRoster(text, tab) {
+    var out = { members: [], open: {} };
+    parseCSV(text).forEach(function (r) {
+      var name = clean(r[2]), rank = clean(r[3]);
+      if (!rank || rank.toLowerCase() === 'rank') return;
+      var role = clean(r[6]);
+      var rid = rankId(rank, role) || 'other';
+      if (!name || /^vacant$/i.test(name)) { out.open[rid] = (out.open[rid] || 0) + 1; return; }
+      out.members.push({
+        key: tab + ':' + name.toLowerCase() + ':' + rid,
+        tab: tab, name: name, rank: rank, rid: rid,
+        alias: blank(r[5]) ? '' : clean(r[5]),
+        tags: blank(role) ? [] : role.split('|').map(clean).filter(Boolean),
+        discord: blank(r[7]) ? '' : clean(r[7]),
+        perf: rating(r[8]), act: rating(r[9])
+      });
+    });
+    return out;
+  }
+
+  function parseTrials(text) {
+    var out = [];
+    parseCSV(text).forEach(function (r) {
+      var a = clean(r[1]), as = clean(r[5]).toLowerCase();
+      if (a && as === 'ongoing') out.push({ name: a, buddy: clean(r[2]), start: clean(r[3]), rid: 'tm' });
+      var b = clean(r[8]), bs = clean(r[15]).toLowerCase();
+      if (b && bs === 'ongoing') out.push({ name: b, buddy: clean(r[9]), start: clean(r[10]), rid: 'tem' });
+    });
+    return out.map(function (t) {
+      return { key: 'cw:' + t.name.toLowerCase() + ':' + t.rid, tab: 'cw', name: t.name, rank: ROLES[t.rid].n, rid: t.rid, alias: '',
+        tags: ['On trial'].concat(t.buddy ? ['Buddy: ' + t.buddy] : []), discord: '', perf: null, act: null, trialStart: t.start };
+    });
+  }
+
+  function get(url) {
+    return fetch(url + (url.indexOf('?') > -1 ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); });
+  }
+
+  /* ================= LOOKUPS ================= */
+  function tabMembers(tab) {
+    var d = DATA[tab]; if (!d) return [];
+    var list = d.members.slice();
+    if (tab === 'cw') list = list.concat(trials);
+    return list;
+  }
+  function holders(rid) {
+    var seen = {}, out = [];
+    Object.keys(TABS).forEach(function (tb) {
+      tabMembers(tb).forEach(function (m) {
+        if (m.rid === rid && !seen[m.name.toLowerCase()]) { seen[m.name.toLowerCase()] = 1; out.push(m); }
+      });
+    });
+    return out;
+  }
+  function orderedKeys(tab) {
+    var list = tabMembers(tab), keys = [];
+    TABS[tab].tiers.forEach(function (tier) { tier.cols.forEach(function (col) { col.g.forEach(function (g) {
+      list.forEach(function (m) { if (m.rid === g) keys.push(m.key); });
+    }); }); });
+    list.forEach(function (m) { if (keys.indexOf(m.key) < 0) keys.push(m.key); });
+    return keys;
+  }
+  function find(key) {
+    var all = [];
+    Object.keys(TABS).forEach(function (tb) { all = all.concat(tabMembers(tb)); });
+    for (var i = 0; i < all.length; i++) if (all[i].key === key) return all[i];
+    return null;
+  }
+
+  /* ================= BOARD ================= */
+  var board = document.getElementById('cnr-board');
+
+  function card(m) {
+    var r = ROLES[m.rid];
+    var lead = m.rid === 'own' || m.rid.indexOf('dir') === 0;
+    var sub = m.tags.length ? (lead ? m.tags[m.tags.length - 1] : m.tags.join(' · ')) : m.rank;
+    var dots = '';
+    if (m.perf) dots += '<i class="' + m.perf[1] + '" title="Performance: ' + m.perf[0] + '"></i>';
+    if (m.act) dots += '<i class="' + m.act[1] + '" title="Activity: ' + m.act[0] + '"></i>';
+    var hay = (m.name + ' ' + m.alias + ' ' + m.discord + ' ' + m.rank + ' ' + m.tags.join(' ')).toLowerCase();
+    return '<button type="button" class="cnr-card t-' + r.t + (m.key === currentKey ? ' on' : '') + '" data-key="' + esc(m.key) + '" data-hay="' + esc(hay) + '">' +
+      '<span class="cnr-av">' + esc(m.name.charAt(0).toUpperCase()) + '</span>' +
+      '<span class="cnr-ct"><span class="cnr-nm">' + esc(m.name) + '</span><span class="cnr-sb">' + esc(sub) + '</span></span>' +
+      (dots ? '<span class="cnr-dots">' + dots + '</span>' : '') + '</button>';
+  }
+
+  function renderBoard() {
+    var tab = TABS[active], d = DATA[active];
+    if (!d) { board.innerHTML = '<div class="cnr-skel"></div><div class="cnr-skel"></div><div class="cnr-skel"></div>'; return; }
+    var list = tabMembers(active), used = {}, h = '';
+    tab.tiers.forEach(function (tier) {
+      var total = 0, cols = '';
+      tier.cols.forEach(function (col) {
+        var inner = '', any = false;
+        if (tier.cols.length === 1) {
+          var all = [], op = 0;
+          col.g.forEach(function (g) { list.forEach(function (m) { if (m.rid === g) { all.push(m); used[m.key] = 1; } }); op += d.open[g] || 0; });
+          if (all.length || op) { any = true; total += all.length;
+            inner = '<div class="cnr-group">' + (op ? '<div class="cnr-glabel"><span class="cnr-open">' + op + ' open</span></div>' : '') + '<div class="cnr-cards wide">' + all.map(card).join('') + '</div></div>'; }
+          cols += '<div class="cnr-col">' + (any ? inner : '<p class="cnr-empty">No one currently assigned.</p>') + '</div>';
+          return;
+        }
+        col.g.forEach(function (g) {
+          var ms = list.filter(function (m) { return m.rid === g; });
+          var open = d.open[g] || 0;
+          ms.forEach(function (m) { used[m.key] = 1; });
+          if (!ms.length && !open) return;
+          any = true; total += ms.length;
+          var lbl = col.g.length > 1 || tier.cols.length > 1 ? '<div class="cnr-glabel">' + ROLES[g].p + ' <em>' + ms.length + '</em>' + (open ? '<span class="cnr-open">' + open + ' open</span>' : '') + '</div>' : (open ? '<div class="cnr-glabel"><span class="cnr-open">' + open + ' open</span></div>' : '');
+          inner += '<div class="cnr-group">' + lbl + '<div class="cnr-cards">' +
+            (ms.length ? ms.map(card).join('') : '<div class="cnr-vac t-' + ROLES[g].t + '"><span class="cnr-av">?</span>Vacant</div>') + '</div></div>';
+        });
+        if (!any) inner = '<p class="cnr-empty">No one currently assigned.</p>';
+        cols += '<div class="cnr-col">' + (col.l ? '<span class="cnr-track">' + col.l + '</span>' : '') + inner + '</div>';
+      });
+      if (tier.optional && !total) return;
+      h += '<section class="cnr-tier t-' + tier.t + '"><div class="cnr-thead"><h2>' + tier.name + '</h2><span>' + total + (total === 1 ? ' member' : ' members') + '</span></div>' +
+        '<div class="cnr-cols' + (tier.cols.length > 2 ? ' three' : tier.cols.length > 1 ? ' two' : '') + '">' + cols + '</div></section>';
+    });
+    var rest = list.filter(function (m) { return !used[m.key]; });
+    if (rest.length) {
+      h += '<section class="cnr-tier t-other"><div class="cnr-thead"><h2>Other Staff</h2><span>' + rest.length + ' members</span></div><div class="cnr-cols"><div class="cnr-col"><div class="cnr-cards">' + rest.map(card).join('') + '</div></div></div></section>';
+    }
+    board.innerHTML = h;
+    renderStats();
+    applySearch();
+  }
+
+  function renderTabs() {
+    document.getElementById('cnr-tabs').innerHTML = Object.keys(TABS).map(function (k) {
+      var n = DATA[k] ? uniq(tabMembers(k)) : '';
+      return '<button type="button" class="cnr-tab' + (k === active ? ' on' : '') + '" data-tab="' + k + '">' + TABS[k].label + (n !== '' ? '<b>' + n + '</b>' : '') + '</button>';
+    }).join('');
+  }
+  function uniq(list) { var s = {}; list.forEach(function (m) { s[m.name.toLowerCase()] = 1; }); return Object.keys(s).length; }
+  function renderStats() {
+    var d = DATA[active]; if (!d) return;
+    var list = tabMembers(active), open = 0;
+    Object.keys(d.open).forEach(function (k) { open += d.open[k]; });
+    var lead = list.filter(function (m) { return ['ha', 'hem', 'sa', 'sem', 'dm', 'dmm', 'ds', 'dms', 'sm'].indexOf(m.rid) > -1; }).length;
+    document.getElementById('cnr-stats').innerHTML = '<span><b>' + uniq(list) + '</b>Staff</span><span><b>' + lead + '</b>Leadership</span><span><b>' + open + '</b>Open slots</span>';
+  }
+
+  var qEl = document.getElementById('cnr-q');
+  function applySearch() {
+    var q = qEl.value.trim().toLowerCase(), shown = 0;
+    var cards = board.querySelectorAll('.cnr-card');
+    for (var i = 0; i < cards.length; i++) {
+      var hit = !q || cards[i].getAttribute('data-hay').indexOf(q) > -1;
+      cards[i].classList.toggle('hide', !hit); if (hit) shown++;
+    }
+    var groups = board.querySelectorAll('.cnr-group');
+    for (var j = 0; j < groups.length; j++) groups[j].style.display = q && !groups[j].querySelector('.cnr-card:not(.hide)') ? 'none' : '';
+    var tiers = board.querySelectorAll('.cnr-tier');
+    for (var k = 0; k < tiers.length; k++) tiers[k].style.display = q && !tiers[k].querySelector('.cnr-card:not(.hide)') ? 'none' : '';
+    document.getElementById('cnr-nomatch').style.display = q && !shown ? 'block' : 'none';
+  }
+  qEl.addEventListener('input', applySearch);
+
+  /* ================= DRAWER ================= */
+  var drawer = document.getElementById('cnr-drawer');
+  document.body.appendChild(drawer);
+  var pbody = document.getElementById('cnr-pbody'), pnav = document.getElementById('cnr-pnav'), pcount = document.getElementById('cnr-pcount');
+  var lastFocus = null;
+  var DISCORD = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.01.098.058.189.141.246A19.959 19.959 0 0 0 6.1 20.53a.077.077 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>';
+
+  function people(list, me) {
+    var max = 6, h = list.slice(0, max).map(function (p) {
+      var isMe = p.key === me;
+      return '<button type="button" class="cnr-person t-' + ROLES[p.rid].t + (isMe ? ' me' : '') + '"' + (isMe ? ' disabled' : ' data-key="' + esc(p.key) + '"') + '><span class="cnr-av">' + esc(p.name.charAt(0).toUpperCase()) + '</span>' + esc(p.name) + '</button>';
+    }).join('');
+    if (list.length > max) h += '<span class="cnr-more">+' + (list.length - max) + ' more</span>';
+    return h;
+  }
+
+  function renderMember(m) {
+    var r = ROLES[m.rid], tab = TABS[m.tab];
+    var isExec = m.rid === 'own' || m.rid.indexOf('dir') === 0;
+    var parent = r.parent ? ROLES[r.parent] : null;
+    var h = '<div class="t-' + r.t + '">';
+    h += '<div class="cnr-hero"><div class="cnr-hrow"><span class="cnr-av">' + esc(m.name.charAt(0).toUpperCase()) + '</span><div>' +
+      '<div class="cnr-eyebrow">' + (isExec ? 'Executive Staff' : tab.branch) + ' · ' + (isExec ? 'Network-wide' : tab.server) + '</div>' +
+      '<h3 id="cnr-ptitle">' + esc(m.name) + '</h3></div></div>' +
+      '<div class="cnr-tags"><span class="cnr-tag rank">' + esc(r.a) + ' · ' + esc(m.rid === 'other' ? m.rank : r.n) + '</span>' + m.tags.map(function (t) { return '<span class="cnr-tag">' + esc(t) + '</span>'; }).join('') + '</div></div>';
+
+    h += '<div class="cnr-facts">' +
+      '<div class="cnr-fact"><small>Reports to</small><strong>' + (parent ? esc(parent.n) : 'N/A') + '</strong></div>' +
+      '<div class="cnr-fact"><small>In-game</small><strong>' + (m.alias ? esc(m.alias) : '<span class="cnr-na">Not listed</span>') + '</strong></div>' +
+      '<div class="cnr-fact"><small>' + (m.trialStart ? 'Trial started' : 'Server') + '</small><strong>' + esc(m.trialStart || (isExec ? 'All servers' : tab.server)) + '</strong></div></div>';
+
+    if (!isExec) {
+      h += '<div class="cnr-sec"><div class="cnr-h">Performance</div><div class="cnr-perf">' +
+        '<div class="cnr-pbox"><small>Performance</small>' + (m.perf ? '<span class="cnr-pill ' + m.perf[1] + '">' + m.perf[0] + '</span>' : '<span class="cnr-na">Not yet rated</span>') + '</div>' +
+        '<div class="cnr-pbox"><small>Activity</small>' + (m.act ? '<span class="cnr-pill ' + m.act[1] + '">' + m.act[0] + '</span>' : '<span class="cnr-na">Not yet rated</span>') + '</div></div></div>';
+    }
+
+    h += '<div class="cnr-sec"><div class="cnr-h">Contact</div>' + (m.discord
+      ? '<div class="cnr-discord">' + DISCORD + '<span>' + esc(m.discord) + '</span><button type="button" class="cnr-copy" data-copy="' + esc(m.discord) + '">Copy</button></div>'
+      : '<p class="cnr-na">No Discord on file.</p>') + '</div>';
+
+    /* chain of command with real people */
+    var chain = [], k = m.rid;
+    while (k && k !== 'other') { chain.unshift(k); k = ROLES[k].parent; }
+    if (chain.length) {
+      h += '<div class="cnr-sec"><div class="cnr-h">Where they sit</div><ol class="cnr-chain">';
+      chain.forEach(function (rid) {
+        var here = rid === m.rid, hs = holders(rid);
+        h += '<li class="t-' + ROLES[rid].t + (here ? ' here' : '') + '"><div class="cnr-crank">' + ROLES[rid].p + '</div>' +
+          '<div class="cnr-people">' + (hs.length ? people(hs, m.key) : '<span class="cnr-more">Vacant</span>') + '</div></li>';
+      });
+      h += '</ol></div>';
+    }
+
+    if (CN_CONFIG.structureUrl && ROLES[m.rid].parent !== undefined && m.rid !== 'other') {
+      var sid = ROLES[m.rid].sid || m.rid;
+      if (m.rid === 'own') sid = /community/i.test(m.tags.join(' ')) ? 'own-ca' : 'own-ops';
+      h += '<div class="cnr-sec"><a class="cnr-link" href="' + esc(CN_CONFIG.structureUrl) + '#role-' + sid + '">View this role in the Staff Structure <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h7v7M13 3L4 12"/></svg></a></div>';
+    }
+    h += '</div>';
+
+    var keys = orderedKeys(m.tab), i = keys.indexOf(m.key);
+    var pv = find(keys[(i - 1 + keys.length) % keys.length]), nx = find(keys[(i + 1) % keys.length]);
+    pnav.innerHTML = '<button type="button" data-key="' + esc(pv.key) + '"><small>Previous</small><span>' + esc(pv.name) + '</span></button>' +
+                     '<button type="button" data-key="' + esc(nx.key) + '"><small>Next</small><span>' + esc(nx.name) + '</span></button>';
+    pcount.textContent = TABS[m.tab].label + ' · ' + (i + 1) + ' of ' + keys.length;
+    return h;
+  }
+
+  function setOn() {
+    var cs = board.querySelectorAll('.cnr-card');
+    for (var i = 0; i < cs.length; i++) cs[i].classList.toggle('on', cs[i].getAttribute('data-key') === currentKey);
+  }
+  /* Existing IPS embed: send the profile up to the overlay on the IPS page (same as the old roster). */
+  var PARENT_CLICK = "var t=event.target,f=document.getElementById('cn-roster-frame'),x=t.closest('[data-close]'),c=t.closest('[data-copy]'),k=t.closest('[data-key]');" +
+    "if(x){if(window.cnrParentCloseModal)cnrParentCloseModal();return;}" +
+    "if(c){if(navigator.clipboard)navigator.clipboard.writeText(c.getAttribute('data-copy'));c.textContent='Copied';return;}" +
+    "if(k&&f){f.contentWindow.postMessage({type:'cnr-open',key:k.getAttribute('data-key')},'*');var md=document.getElementById('cnr-parent-modal');if(md)md.scrollTop=0;}";
+  function sendToParent(m) {
+    var body = renderMember(m);
+    var css = document.getElementById('cnr-css').textContent;
+    var top = '<div class="cnr-ptop"><div>' +
+      '<button type="button" class="cnr-ib" data-key="' + esc(pnav.querySelector('button').getAttribute('data-key')) + '" aria-label="Previous member"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 3L5 8l5 5"/></svg></button>' +
+      '<button type="button" class="cnr-ib" data-key="' + esc(pnav.querySelectorAll('button')[1].getAttribute('data-key')) + '" aria-label="Next member"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3l5 5-5 5"/></svg></button></div>' +
+      '<span class="cnr-pcount">' + esc(pcount.textContent) + '</span>' +
+      '<button type="button" class="cnr-ib" data-close aria-label="Close"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>';
+    var html = '<style>' + css + '</style><div class="cnr cnrm" onclick="' + PARENT_CLICK.replace(/"/g, AMP + 'quot;') + '">' + top + body + '<div class="cnr-pnav">' + pnav.innerHTML + '</div></div>';
+    window.parent.postMessage({ type: 'cnr-show-modal', html: html }, '*');
+  }
+
+  function open(key, quiet) {
+    var m = find(key); if (!m) return;
+    if (framed && !gotViewport) {
+      if (m.tab !== active) { active = m.tab; renderTabs(); renderBoard(); }
+      if (!quiet) sendToParent(m);
+      return;
+    }
+    if (m.tab !== active) { active = m.tab; renderTabs(); renderBoard(); }
+    var was = drawer.classList.contains('open');
+    var st = pbody.scrollTop;
+    pbody.innerHTML = renderMember(m);
+    currentKey = key; setOn();
+    if (quiet) { pbody.scrollTop = st; return; }
+    pbody.scrollTop = 0;
+    pbody.classList.remove('swap'); void pbody.offsetWidth; if (was) pbody.classList.add('swap');
+    if (!was) {
+      lastFocus = document.activeElement;
+      drawer.classList.add('open'); drawer.setAttribute('aria-hidden', 'false');
+      document.documentElement.style.overflow = 'hidden';
+      frameLock(true);
+      setTimeout(function () { var c = drawer.querySelector('.cnr-ib[data-close]'); if (c) c.focus({ preventScroll: true }); }, 50);
+    }
+  }
+  function close() {
+    drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    frameLock(false);
+    currentKey = null; setOn();
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function step(dlt) {
+    if (!currentKey) return;
+    var m = find(currentKey), keys = orderedKeys(m.tab), i = keys.indexOf(currentKey);
+    open(keys[(i + dlt + keys.length) % keys.length]);
+  }
+
+  board.addEventListener('click', function (e) { var b = e.target.closest('[data-key]'); if (b) open(b.getAttribute('data-key')); });
+  drawer.addEventListener('click', function (e) {
+    if (e.target.closest('[data-close]')) return close();
+    var cp = e.target.closest('[data-copy]');
+    if (cp) {
+      var txt = cp.getAttribute('data-copy');
+      var done = function () { cp.textContent = 'Copied'; cp.classList.add('done'); setTimeout(function () { cp.textContent = 'Copy'; cp.classList.remove('done'); }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function () {}); return;
+    }
+    var b = e.target.closest('[data-key]'); if (b) open(b.getAttribute('data-key'));
+  });
+  document.getElementById('cnr-prev').addEventListener('click', function () { step(-1); });
+  document.getElementById('cnr-next').addEventListener('click', function () { step(1); });
+  document.addEventListener('keydown', function (e) {
+    if (!drawer.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    else if (e.key === 'ArrowRight') step(1);
+    else if (e.key === 'ArrowLeft') step(-1);
+  });
+  document.getElementById('cnr-tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    active = b.getAttribute('data-tab');
+    try { history.replaceState(null, '', '#' + active); } catch (x) {}
+    renderTabs(); renderBoard();
+  });
+
+  /* ================= IFRAME BRIDGE ================= */
+  /* When shown inside the IPS iframe: report height to the parent page, and place the
+     profile panel over whichever part of the iframe is currently on screen. */
+  var framed = window.parent !== window;
+  var gotViewport = false;
+  function frameLock(on) { if (framed) window.parent.postMessage({ type: 'cnr-lock', lock: on }, '*'); }
+  if (framed) {
+    document.documentElement.classList.add('cnr-framed');
+    var mainEl = document.querySelector('.cnr');
+    var lastH = 0;
+    var postH = function () {
+      var hgt = Math.ceil(mainEl.getBoundingClientRect().height);
+      if (hgt !== lastH) { lastH = hgt; window.parent.postMessage({ type: 'cnr-height', height: hgt }, '*'); }
+    };
+    if (window.ResizeObserver) new ResizeObserver(postH).observe(mainEl);
+    window.addEventListener('load', postH); setInterval(postH, 1500); postH();
+    window.addEventListener('message', function (e) {
+      if (e.data && e.data.type === 'cnr-open') { open(String(e.data.key)); return; }
+      if (!e.data || e.data.type !== 'cnr-viewport') return;
+      gotViewport = true;
+      drawer.style.top = e.data.top + 'px';
+      drawer.style.height = e.data.height + 'px';
+    });
+  }
+
+  /* ================= LIVE SYNC ================= */
+  var liveEl = document.getElementById('cnr-live'), liveTxt = document.getElementById('cnr-live-txt'), refBtn = document.getElementById('cnr-refresh');
+  function ago() {
+    if (!lastSync) return;
+    var s = Math.round((Date.now() - lastSync) / 1000);
+    liveTxt.textContent = 'Live · synced ' + (s < 10 ? 'just now' : s < 60 ? s + 's ago' : Math.round(s / 60) + 'm ago');
+  }
+  function sync() {
+    if (loading) return; loading = true; refBtn.classList.add('spin');
+    var jobs = Object.keys(CN_CONFIG.gids).map(function (k) {
+      return get(CN_CONFIG.base + CN_CONFIG.gids[k]).then(function (t) { DATA[k] = parseRoster(t, k); });
+    });
+    if (CN_CONFIG.trialGid) jobs.push(get(CN_CONFIG.base + CN_CONFIG.trialGid).then(function (t) { trials = parseTrials(t); }, function () {}));
+    Promise.all(jobs).then(function () {
+      lastSync = Date.now(); liveEl.className = 'cnr-live on'; ago();
+      renderTabs(); renderBoard();
+      if (currentKey) { if (find(currentKey)) open(currentKey, true); else close(); }
+    }).catch(function () {
+      liveEl.className = 'cnr-live err';
+      liveTxt.textContent = lastSync ? 'Connection lost · showing last sync' : 'Could not load the roster';
+      if (!lastSync) board.innerHTML = '<div class="cnr-loading">The roster could not be loaded. Use the refresh button to try again.</div>';
+    }).then(function () { loading = false; refBtn.classList.remove('spin'); });
+  }
+  refBtn.addEventListener('click', sync);
+  setInterval(function () { if (document.visibilityState === 'visible') sync(); }, CN_CONFIG.refreshSeconds * 1000);
+  setInterval(ago, 10000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && Date.now() - lastSync > 60000) sync();
+  });
+
+  var h = (location.hash || '').replace('#', '');
+  if (h === 'dev') h = 'com';   /* old links to the Development tab */
+  if (TABS[h]) active = h;
+  renderTabs();
+  sync();
+})();
+</script>
+
+</body>
+</html>
